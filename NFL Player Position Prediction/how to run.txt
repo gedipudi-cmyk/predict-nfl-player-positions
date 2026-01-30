@@ -1,0 +1,31 @@
+open terminal tab @ "NFL PLAYER POSITION PREDICTION FOLDER"
+
+1. create venv (virtual env)
+   - fresh env to avoid numpy + other package incompatibility issues
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+
+python -m pip install "numpy<2" "scipy<1.12" "scikit-learn<1.4" pandas joblib
+
+
+2. run methods
+
+python3 "nfl_position.py" train
+python3 "nfl_position.py" eval
+
+OR
+
+python3 "nfl_position_randomsearchcv.py" train
+python3 "nfl_position_randomsearchcv.py" eval
+
+
+***
+note: using randomsearchcv takes forever, need a superfast computer to do so, mac is not cutting it
+
+
+-Train works on wk1-17
+-test on wk18
+-calc RMSE on wk18 pred vs actual vals
